@@ -1,0 +1,207 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier Profil{% endblock %}
+
+{% block body %}
+    <div class="container-fluid min-vh-100 d-flex justify-content-center align-items-center">
+        <div class="card p-4" style="max-width: 600px; width: 100%; box-shadow: 10px 7px 15px rgba(0,0,0,0.1); border-radius: 12px;">
+            <h1 class="text-center mb-4 text-primary">Modifier mes informations</h1>
+
+
+
+            <!-- Début du formulaire -->
+            {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+
+            <div class="mb-4">
+                <!-- Champ email -->
+                <div class="form-row">
+                    <div class="form-group col-12 col-md-4">
+                        {{ form_label(form.email, 'Adresse e-mail', {'label_attr': {'class': 'form-label'}}) }}
+                    </div>
+                    <div class="form-group col-12 col-md-8">
+                        {{ form_widget(form.email, {
+                            'attr': {
+                                'class': 'form-control form-control-lg',
+                                'placeholder': 'Entrez votre adresse e-mail',
+                            }
+                        }) }}
+                        {{ form_errors(form.email, {'attr': {'class': 'text-danger'}}) }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Champs de mot de passe -->
+            {% if form.plainPassword is defined %}
+                <div class="mb-4">
+                    <div class="form-row">
+                        <div class="form-group col-12 col-md-4">
+                            {{ form_label(form.plainPassword.first, 'Nouveau mot de passe', {'label_attr': {'class': 'form-label'}}) }}
+                        </div>
+                        <div class="form-group col-12 col-md-8">
+                            {{ form_widget(form.plainPassword.first, {
+                                'attr': {
+                                    'class': 'form-control form-control-lg',
+                                    'placeholder': 'Entrez votre nouveau mot de passe',
+                                }
+                            }) }}
+                            {{ form_errors(form.plainPassword.first, {'attr': {'class': 'text-danger'}}) }}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-12 col-md-4">
+                            {{ form_label(form.plainPassword.second, 'Confirmer le mot de passe', {'label_attr': {'class': 'form-label'}}) }}
+                        </div>
+                        <div class="form-group col-12 col-md-8">
+                            {{ form_widget(form.plainPassword.second, {
+                                'attr': {
+                                    'class': 'form-control form-control-lg',
+                                    'placeholder': 'Confirmez votre nouveau mot de passe',
+                                }
+                            }) }}
+                            {{ form_errors(form.plainPassword.second, {'attr': {'class': 'text-danger'}}) }}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- Bouton de soumission -->
+            <div class="text-center mt-4">
+                <button class="btn btn-primary btn-lg px-5 py-3 stylish-button">
+                    Enregistrer
+                </button>
+            </div>
+            <div class="alert-container">
+                <!-- Affichage des messages de succès -->
+                {% for message in app.flashes('success') %}
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <strong>Succès !</strong> {{ message }}
+                        <!--<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">dismiss</button>-->
+                    </div>
+                {% endfor %}
+            </div>
+
+            {{ form_end(form) }}
+        </div>
+    </div>
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        /* Style des champs de formulaire */
+        .form-control:focus {
+            border-color: #5e72e4;
+            box-shadow: 0 0 8px rgba(94, 114, 228, 0.5);
+        }
+
+        .form-control {
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-size: 1.1rem;
+            border: 1px solid #ced4da;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        /* Espacement supplémentaire */
+        .mb-4 {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Alignement des labels à gauche */
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .input-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Bouton */
+        .btn-success {
+            background-color: #28a745;
+            border-color: #28a745;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+            border-color: #218838;
+            box-shadow: 0 0 12px rgba(40, 167, 69, 0.3);
+        }
+
+        .card {
+            border-radius: 12px;
+            overflow: hidden;
+            padding: 2rem;
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .alert-container {
+            margin-top: 20px; /* Ajustez la valeur selon vos besoins */
+        }
+
+        .alert {
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .container-fluid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .stylish-button {
+            background-color: #28a745; /* Vert de base */
+            color: #fff; /* Couleur du texte */
+            border: none; /* Pas de bordure */
+            border-radius: 30px; /* Coins arrondis */
+            font-size: 1.2rem; /* Taille du texte */
+            font-weight: bold; /* Texte en gras */
+            padding: 15px 40px; /* Espace intérieur */
+            min-width: 220px; /* Largeur minimale */
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1); /* Ombre initiale */
+            transition: all 0.3s ease-in-out; /* Transition pour tous les effets */
+            cursor: pointer; /* Pointeur en main */
+        }
+
+        .stylish-button:hover {
+            background-color: #218838; /* Vert plus foncé au survol */
+            box-shadow: 0 12px 20px rgba(40, 167, 69, 0.3); /* Ombre plus intense */
+            transform: translateY(-3px); /* Légère élévation au survol */
+        }
+
+        .stylish-button:active {
+            background-color: #1e7e34; /* Vert encore plus foncé lorsqu'on clique */
+            box-shadow: 0 4px 8px rgba(40, 167, 69, 0.2); /* Réduction de l'ombre */
+            transform: translateY(2px); /* Légère descente au clic */
+        }
+
+        .stylish-button:focus {
+            outline: none; /* Supprime l'effet d'encadrement bleu */
+            box-shadow: 0 0 8px rgba(40, 167, 69, 0.5); /* Effet lumineux au focus */
+        }
+    </style>
+{% endblock %}

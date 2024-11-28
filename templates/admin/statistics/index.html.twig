@@ -1,0 +1,66 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content %}
+    <div class="container mt-5">
+        <h1 class="text-center mb-5">Statistiques Générales</h1>
+
+        <div class="row">
+            <!-- Section des Livres -->
+            <div class="col-md-4 mb-4">
+                <div class="card border-primary shadow-lg rounded-lg hover-shadow">
+                    <div class="card-body">
+                        <i class="fas fa-book fa-3x mb-3 text-primary" data-toggle="tooltip" data-placement="top" title="Total des livres"></i>
+                        <h5 class="card-title">Livres</h5>
+                        <p class="card-text">Nombre de livres dans la bibliothèque: <strong>{{ bookCount }}</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section des Auteurs -->
+            <div class="col-md-4 mb-4">
+                <div class="card border-success shadow-lg rounded-lg hover-shadow">
+                    <div class="card-body">
+                        <i class="fas fa-user-edit fa-3x mb-3 text-success" data-toggle="tooltip" data-placement="top" title="Total des auteurs"></i>
+                        <h5 class="card-title">Auteurs</h5>
+                        <p class="card-text">Nombre d'auteurs enregistrés: <strong>{{ authorCount }}</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section des Catégories -->
+            <div class="col-md-4 mb-4">
+                <div class="card border-info shadow-lg rounded-lg hover-shadow">
+                    <div class="card-body">
+                        <i class="fas fa-tags fa-3x mb-3 text-info" data-toggle="tooltip" data-placement="top" title="Total des catégories"></i>
+                        <h5 class="card-title">Catégories</h5>
+                        <p class="card-text">Nombre de catégories disponibles: <strong>{{ categoryCount }}</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Section des Éditeurs -->
+            <div class="col-md-4 mb-4">
+                <div class="card border-danger shadow-lg rounded-lg hover-shadow">
+                    <div class="card-body">
+                        <i class="fas fa-building fa-3x mb-3 text-danger" data-toggle="tooltip" data-placement="top" title="Total des éditeurs"></i>
+                        <h5 class="card-title">Éditeurs</h5>
+                        <p class="card-text">Nombre d'éditeurs enregistrés: <strong>{{ publisherCount }}</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section des Utilisateurs -->
+            <div class="col-md-4 mb-4">
+                <div class="card border-warning shadow-lg rounded-lg hover-shadow">
+                    <div class="card-body">
+                        <i class="fas fa-users fa-3x mb-3 text-warning" data-toggle="tooltip" data-placement="top" title="Total des utilisateurs"></i>
+                        <h5 class="card-title">Utilisateurs</h5>
+                        <p class="card-text">Nombre d'utilisateurs inscrits: <strong>{{ userCount }}</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

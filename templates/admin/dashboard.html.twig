@@ -1,0 +1,96 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content %}
+    <div class="container mt-5">
+        <h1 class="text-center mb-4 text-dark">Bienvenue dans le Tableau de Bord de Gestion de la Bibliothèque</h1>
+        <p class="text-center mb-5 text-muted">Gérez les utilisateurs, livres, auteurs, éditeurs et catégories de manière simple et efficace.</p>
+
+        <div class="row justify-content-center">
+            <!-- Utilisateurs -->
+            <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                <div class="card shadow-lg border-0 rounded-lg h-100 hover-shadow">
+                    <div class="card-body text-center py-4">
+                        <i class="fas fa-users fa-4x mb-3 text-primary"></i>
+                        <h5 class="card-title text-uppercase">Utilisateurs</h5>
+                        <p class="card-text text-muted mb-4">Gérer les comptes des utilisateurs de la bibliothèque.</p>
+                        <a href="{{ path('admin', {'crudAction': 'index', 'crudControllerFqcn': 'App\\Controller\\Admin\\UtilisateurCrudController'}) }}" class="btn btn-primary w-100">Voir les utilisateurs</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Livres -->
+            <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                <div class="card shadow-lg border-0 rounded-lg h-100 hover-shadow">
+                    <div class="card-body text-center py-4">
+                        <i class="fas fa-book fa-4x mb-3 text-success"></i>
+                        <h5 class="card-title text-uppercase">Livres</h5>
+                        <p class="card-text text-muted mb-4">Ajouter, modifier et supprimer des livres dans la bibliothèque.</p>
+                        <a href="{{ path('admin', {'crudAction': 'index', 'crudControllerFqcn': 'App\\Controller\\Admin\\LivreCrudController'}) }}" class="btn btn-success w-100">Voir les livres</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Auteurs -->
+            <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                <div class="card shadow-lg border-0 rounded-lg h-100 hover-shadow">
+                    <div class="card-body text-center py-4">
+                        <i class="fas fa-pencil-alt fa-4x mb-3 text-warning"></i>
+                        <h5 class="card-title text-uppercase">Auteurs</h5>
+                        <p class="card-text text-muted mb-4">Gérer les informations des auteurs des livres.</p>
+                        <a href="{{ path('admin', {'crudAction': 'index', 'crudControllerFqcn': 'App\\Controller\\Admin\\AuteurCrudController'}) }}" class="btn btn-warning w-100">Voir les auteurs</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <!-- Catégories -->
+            <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                <div class="card shadow-lg border-0 rounded-lg h-100 hover-shadow">
+                    <div class="card-body text-center py-4">
+                        <i class="fas fa-tags fa-4x mb-3 text-info"></i>
+                        <h5 class="card-title text-uppercase">Catégories</h5>
+                        <p class="card-text text-muted mb-4">Organiser les livres par catégories.</p>
+                        <a href="{{ path('admin', {'crudAction': 'index', 'crudControllerFqcn': 'App\\Controller\\Admin\\CategorieCrudController'}) }}" class="btn btn-info w-100">Voir les catégories</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Éditeurs -->
+            <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                <div class="card shadow-lg border-0 rounded-lg h-100 hover-shadow">
+                    <div class="card-body text-center py-4">
+                        <i class="fas fa-building fa-4x mb-3 text-danger"></i>
+                        <h5 class="card-title text-uppercase">Éditeurs</h5>
+                        <p class="card-text text-muted mb-4">Gérer les informations des éditeurs des livres.</p>
+                        <a href="{{ path('admin', {'crudAction': 'index', 'crudControllerFqcn': 'App\\Controller\\Admin\\EditeurCrudController'}) }}" class="btn btn-danger w-100">Voir les éditeurs</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistiques -->
+            <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                <div class="card shadow-lg border-0 rounded-lg h-100 hover-shadow">
+                    <div class="card-body text-center py-4">
+                        <i class="fas fa-chart-line fa-4x mb-3 text-dark"></i>
+                        <h5 class="card-title text-uppercase">Statistiques</h5>
+                        <p class="card-text text-muted mb-4">Consulter les statistiques des livres, auteurs, éditeurs, utilisateurs, et catégories.</p>
+                        <a href="{{ path('admin_statistics') }}" class="btn btn-dark w-100">Voir les Statistiques</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paramètres -->
+            <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                <div class="card shadow-lg border-0 rounded-lg h-100 hover-shadow">
+                    <div class="card-body text-center py-4">
+                        <i class="fas fa-cogs fa-4x mb-3 text-secondary"></i>
+                        <h5 class="card-title text-uppercase">Paramètres</h5>
+                        <p class="card-text text-muted mb-4">Configurer les paramètres de votre compte et accéder aux options d'administration.</p>
+                        <a href="{{ path('app_register') }}" class="btn btn-light w-100">Créer un Utilisateur</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
