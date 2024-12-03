@@ -69,6 +69,11 @@ class Categorie
         return $this->livres;
     }
 
+    public function __toString(): string
+    {
+        return $this->designation; // Assuming 'designation' is a string property
+    }
+
     public function addLivre(Livre $livre): static
     {
         if (!$this->livres->contains($livre)) {

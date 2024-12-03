@@ -1,0 +1,118 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}À propos - Bibliothèque{% endblock %}
+
+{% block body %}
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ path('app_acceuil') }}">📚 Bibliothèque</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ path('app_acceuil') }}">Accueil</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Catégories
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="categoriesDropdown">
+                            {% for categorie in categories %}
+                                <li>
+                                    <a class="dropdown-item" href="{{ path('livres_par_categorie', {'id': categorie.id}) }}">
+                                        {{ categorie.designation }}
+                                    </a>
+                                </li>
+                            {% else %}
+                                <li>
+                                    <span class="dropdown-item text-muted">Aucune catégorie disponible</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('about') }}">À propos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-info" href="{{ path('app_logout') }}">Déconnexion</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <h2 class="text-center mb-5 text-dark">À propos de notre Bibliothèque</h2>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-book-open fa-3x text-primary"></i>
+                        </div>
+                        <h3 class="card-title text-dark text-center mb-4">Notre Histoire</h3>
+                        <p class="card-text">
+                            Fondée avec une passion commune pour la lecture et l'apprentissage, notre bibliothèque en ligne a pour objectif de démocratiser l'accès à la culture et à l'éducation. Nous mettons à disposition des livres électroniques soigneusement sélectionnés dans une variété de genres.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-lg-6 col-md-8">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-users fa-3x text-info"></i>
+                        </div>
+                        <h3 class="card-title text-dark text-center mb-4">Notre Équipe</h3>
+                        <p class="card-text">
+                            Nous sommes une équipe passionnée et dévouée qui croit en l'importance de l'éducation pour tous. Chaque membre de notre équipe contribue à offrir la meilleure expérience possible pour nos utilisateurs.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-md-8 mt-4 mt-md-0">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-cogs fa-3x text-warning"></i>
+                        </div>
+                        <h3 class="card-title text-dark text-center mb-4">Notre Vision</h3>
+                        <p class="card-text">
+                            Nous nous efforçons de rendre la lecture accessible à tous, en mettant à jour régulièrement notre collection et en optimisant la plateforme pour offrir une expérience utilisateur fluide et agréable.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-thumbs-up fa-3x text-success"></i>
+                        </div>
+                        <h3 class="card-title text-dark text-center mb-4">Pourquoi Nous Choisir?</h3>
+                        <p class="card-text text-center">
+                            Grâce à notre interface conviviale, une vaste bibliothèque de livres, et une équipe toujours à l'écoute de vos besoins, nous nous engageons à vous offrir une expérience de lecture optimale.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <h4 class="text-dark">Contactez-Nous</h4>
+            <p class="text-muted">Si vous avez des questions ou des suggestions, n'hésitez pas à nous contacter. Nous serons heureux de vous répondre !</p>
+            <p>Email: <a href="mailto:contact@bibliotheque.com" class="text-info">contact@bibliotheque.com</a></p>
+            <p>Téléphone: <a href="tel:+123456789" class="text-info">+1 234 567 89</a></p>
+        </div>
+    </div>
+{% endblock %}

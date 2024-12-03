@@ -39,16 +39,20 @@
                 <td>{{ livre.dateEdition ? livre.dateEdition|date('Y-m-d') : '' }}</td>
                 <td>{{ livre.nbExemplaire }}</td>
                 <td>{{ livre.prix }}</td>
-                <td>{{ livre.categorie ? livre.categorie.designation }}</td>
-                <td>{{ livre.editeur ? livre.editeur.nomEditeur }}</td>
                 <td>
-                    {% if livre.auteur is not empty %}
-                        {% for auteur in livre.auteur %}
-                            {{ auteur.prenom }} {{ auteur.nom }}{% if not loop.last %}, {% endif %}
+                    {% if livre.categorie is not empty %}
+                        {% for categorie in livre.categorie %}
+                            {{ categorie.designation }}{% if not loop.last %}, {% endif %}
                         {% endfor %}
                     {% else %}
-                        Aucun auteur
+                        Aucune catégorie
                     {% endif %}
+                </td>
+                <td>{{ livre.editeur ? livre.editeur.nomEditeur }}</td>
+                <td>Auteurs:
+                    {% for auteur in livre.auteur %}
+                        {{ auteur.prenom }} {{ auteur.nom }}{% if not loop.last %}, {% endif %}
+                    {% endfor %}
                 </td>
                 <td>
                     <a href="{{ path('app_livre_show', {'id': livre.id}) }}">show</a>

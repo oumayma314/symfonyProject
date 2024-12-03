@@ -1,6 +1,101 @@
-{% if app.user %}
-    <p>Welcome</p>
-    <a href="{{ path('app_logout') }}" class="btn btn-danger">Logout</a>
-{% else %}
-    <a href="{{ path('app_login') }}" class="btn btn-primary">Login</a>
-{% endif %}
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Bibliothèque{% endblock %}
+
+{% block body %}
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ path('app_acceuil') }}">📚 Bibliothèque</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ path('app_acceuil') }}">Accueil</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Catégories
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="categoriesDropdown">
+                            {% for categorie in categories %}
+                                <li>
+                                    <a class="dropdown-item" href="{{ path('livres_par_categorie', {'id': categorie.id}) }}">
+                                        {{ categorie.designation }}
+                                    </a>
+                                </li>
+                            {% else %}
+                                <li>
+                                    <span class="dropdown-item text-muted">Aucune catégorie disponible</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('about') }}">À propos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-info" href="{{ path('app_logout') }}">Déconnexion</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-secondary py-5">
+        <div class="container text-center">
+            <h1 class="display-4 text-light">Bienvenue à la Bibliothèque</h1>
+            <p class="lead text-light">Explorez notre collection de livres soigneusement sélectionnés pour vous.</p>
+        </div>
+    </header>
+
+    <div class="container mt-5">
+        <h2 class="text-center mb-4 text-info">Nos Livres</h2>
+        <div class="row g-4">
+            {% for livre in livres %}
+                <div class="col-lg-4 col-md-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="position-relative">
+                            {% if livre.image %}
+                                <img src="{{ asset('uploads/images/' ~ livre.image) }}" class="card-img-top" alt="Couverture de {{ livre.titre }}" style="height: 200px; object-fit: cover;">
+                            {% else %}
+                                <img src="{{ asset('uploads/images/default-book-cover.jpg') }}" class="card-img-top" alt="Couverture par défaut" style="height: 200px; object-fit: cover;">
+                            {% endif %}
+                            <div class="position-absolute top-0 end-0 p-2 bg-dark text-white small rounded-start">ID: {{ livre.id }}</div>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-dark">{{ livre.titre }}</h5>
+                            <p class="card-text text-muted mb-3">
+                                Auteur :
+                                {% if livre.auteur is not empty %}
+                                    {% for auteur in livre.auteur %}
+                                        <span class="badge bg-info">{{ auteur.prenom }} {{ auteur.nom }}</span>
+                                    {% endfor %}
+                                {% else %}
+                                    <span class="text-danger">Non spécifié</span>
+                                {% endif %}
+                            </p>
+                            <div class="mt-auto">
+                                <a href="{{ path('livre_detail', {'id': livre.id}) }}" class="btn btn-outline-info w-100">Voir les détails</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="col-12">
+                    <div class="alert alert-warning text-center">
+                        Aucun livre disponible pour le moment.
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">© 2024 Bibliothèque | Tous droits réservés.</p>
+            <small>Développé avec ❤ et Symfony</small>
+        </div>
+    </footer>
+{% endblock %}

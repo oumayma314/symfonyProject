@@ -14,6 +14,7 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/livre')]
 final class LivreController extends AbstractController
 {
+
     #[Route(name: 'app_livre_index', methods: ['GET'])]
     public function index(LivreRepository $livreRep): Response
     {
@@ -22,7 +23,24 @@ final class LivreController extends AbstractController
             'livres' => $livres,
         ]);
     }
+    public function __construct(EntityManagerInterface $entityManager)
+    {
+        $this->entityManager = $entityManager;
+    }
+    #[Route('/livre/{id}', name: 'app_livre_show')]
+    public function show(int $id): Response
+    {
+        // Use the injected EntityManager to fetch the Livre
+        $livre = $this->entityManager->getRepository(Livre::class)->find($id);
 
+        if (!$livre) {
+            throw $this->createNotFoundException('Livre not found');
+        }
+
+        return $this->render('livre/show.html.twig', [
+            'livre' => $livre,
+        ]);
+    }
     #[Route('/new', name: 'app_livre_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager, ImageUploader $imageUploader): Response
     {

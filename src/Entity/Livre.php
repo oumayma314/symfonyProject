@@ -46,6 +46,23 @@ class Livre
     #[ORM\Column]
     private ?string $image = null;
 
+    #[ORM\Column]
+    private ?string $pdf;
+
+// Getter
+    public function getPdf(): ?string
+    {
+        return $this->pdf;
+    }
+
+// Setter
+    public function setPdf(?string $pdf): self
+    {
+        $this->pdf = $pdf;
+
+        return $this;
+    }
+
     public function __construct()
     {
         $this->auteur = new ArrayCollection();

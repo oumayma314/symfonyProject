@@ -1,64 +1,84 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Livre{% endblock %}
+{% block title %}Détails du Livre - {{ livre.titre }}{% endblock %}
 
 {% block body %}
-    <h1>Livre</h1>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Carte principale -->
+                <div class="card shadow-lg">
+                    <div class="card-header bg-info text-white">
+                        <h2 class="card-title mb-0">{{ livre.titre }}</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5 class="text-dark">Détails</h5>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">
+                                        <strong>Id :</strong> {{ livre.id }}
+                                    </li>
+                                    <li class="list-group-item">
+                                        <strong>Nombre de Pages :</strong> {{ livre.nbPages }}
+                                    </li>
+                                    <li class="list-group-item">
+                                        <strong>Date d'Édition :</strong> {{ livre.dateEdition ? livre.dateEdition|date('d/m/Y') : 'Non spécifiée' }}
+                                    </li>
+                                    <li class="list-group-item">
+                                        <strong>Nombre d'Exemplaires :</strong> {{ livre.nbExemplaire }}
+                                    </li>
+                                    <li class="list-group-item">
+                                        <strong>Prix :</strong> {{ livre.prix }} €
+                                    </li>
+                                    <li class="list-group-item">
+                                        <strong>Catégorie :</strong> {{ livre.categorie ? livre.categorie.designation : 'Aucune catégorie' }}
+                                    </li>
+                                    <li class="list-group-item">
+                                        <strong>Éditeur :</strong> {{ livre.editeur ? livre.editeur.nomEditeur : 'Aucun éditeur' }}
+                                    </li>
+                                    <li class="list-group-item">
+                                        <strong>Auteur(s) :</strong>
+                                        {% if livre.auteur is not empty %}
+                                            {% for auteur in livre.auteur %}
+                                                <span class="badge bg-success">{{ auteur.prenom }} {{ auteur.nom }}</span>
+                                            {% endfor %}
+                                        {% else %}
+                                            Aucun auteur
+                                        {% endif %}
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6 text-center">
+                                {% if livre.image %}
+                                    <img src="{{ asset('uploads/images/' ~ livre.image) }}" alt="Image de {{ livre.titre }}" class="img-fluid rounded shadow-lg mt-3">
+                                {% else %}
+                                    <p class="text-muted mt-3">Aucune image disponible</p>
+                                {% endif %}
+                            </div>
+                        </div>
 
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Id</th>
-                <td>{{ livre.id }}</td>
-            </tr>
-            <tr>
-                <th>NbPages</th>
-                <td>{{ livre.nbPages }}</td>
-            </tr>
-            <tr>
-                <th>Titre</th>
-                <td>{{ livre.titre }}</td>
-            </tr>
-            <tr>
-                <th>DateEdition</th>
-                <td>{{ livre.dateEdition ? livre.dateEdition|date('Y-m-d') : '' }}</td>
-            </tr>
-            <tr>
-                <th>NbExemplaire</th>
-                <td>{{ livre.nbExemplaire }}</td>
-            </tr>
-            <tr>
-                <th>Prix</th>
-                <td>{{ livre.prix }}</td>
-            </tr>
-            <tr>
-                <th>Categorie</th>
-                <td>{{ livre.categorie }}</td>
-            </tr>
-            <tr>
-                <th>Editeur</th>
-                <td>{{ livre.editeur }}</td>
-            </tr>
-            <tr>
-                <th>Auteur</th>
-                <td>{{ livre.auteur }}</td>
-            </tr>
-            <tr>
-                <th>Image</th>
-                <td>
-                    {% if livre.image %}
-                        <img src="{{ asset('uploads/images/' ~ livre.image) }}" alt="Book Image" style="max-width: 150px; height: auto;">
-                    {% else %}
-                        <span>No image available</span>
-                    {% endif %}
-                </td>
-            </tr>
-        </tbody>
-    </table>
+                        <!-- PDF Section -->
+                        {% if livre.pdf %}
+                            <hr>
+                            <div class="text-center">
+                                <h5 class="text-dark">Consulter et Télécharger le PDF</h5>
+                                <iframe src="{{ asset('uploads/pdf/' ~ livre.pdf) }}" width="100%" height="500px" frameborder="0">
+                                    <p>Votre navigateur ne supporte pas l'affichage de PDF. Vous pouvez <a href="{{ asset('uploads/pdf/' ~ livre.pdf) }}" download>Télécharger le PDF</a> ici.</p>
+                                </iframe>
+                                <br>
+                                <a href="{{ asset('uploads/pdf/' ~ livre.pdf) }}" class="btn btn-success mt-3" download>Télécharger le PDF</a>
+                            </div>
+                        {% else %}
+                            <p class="text-muted mt-3">Aucun fichier PDF disponible pour ce livre.</p>
+                        {% endif %}
+                    </div>
 
-    <a href="{{ path('app_livre_index') }}">back to list</a>
-
-    <a href="{{ path('app_livre_edit', {'id': livre.id}) }}">edit</a>
-
-    {{ include('livre/_delete_form.html.twig') }}
+                    <div class="card-footer text-center">
+                        <a href="{{ path('app_acceuil') }}" class="btn btn-outline-info">Retour à l'accueil</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}
