@@ -7,8 +7,6 @@
         <div class="card p-4" style="max-width: 600px; width: 100%; box-shadow: 10px 7px 15px rgba(0,0,0,0.1); border-radius: 12px;">
             <h1 class="text-center mb-4 text-primary">Modifier mes informations</h1>
 
-
-
             <!-- Début du formulaire -->
             {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
 
@@ -76,7 +74,6 @@
                 {% for message in app.flashes('success') %}
                     <div class="alert alert-success alert-dismissible fade show" role="alert">
                         <strong>Succès !</strong> {{ message }}
-                        <!--<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">dismiss</button>-->
                     </div>
                 {% endfor %}
             </div>
@@ -84,6 +81,13 @@
             {{ form_end(form) }}
         </div>
     </div>
+
+    <!-- Image en bas à droite -->
+    <img src="{{ asset('uploads/images/2.png') }}" alt="Image" class="styled-image">
+    <img src="{{ asset('uploads/images/1.png') }}" alt="Image" class="styled-image-top-left">
+
+
+
 
     <style>
         body {
@@ -101,7 +105,7 @@
             border-radius: 12px;
             padding: 12px 18px;
             font-size: 1.1rem;
-            border: 1px solid #ced4da;
+            border: 1px solid #0d9488;
             transition: border-color 0.3s, box-shadow 0.3s;
         }
 
@@ -113,6 +117,7 @@
         /* Espacement supplémentaire */
         .mb-4 {
             margin-bottom: 1.5rem;
+
         }
 
         /* Alignement des labels à gauche */
@@ -150,7 +155,7 @@
             border-radius: 12px;
             overflow: hidden;
             padding: 2rem;
-            background-color: #ffffff;
+            background-color: #bfe2e9;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
 
@@ -173,6 +178,7 @@
             align-items: center;
             height: 100vh;
         }
+
         .stylish-button {
             background-color: #28a745; /* Vert de base */
             color: #fff; /* Couleur du texte */
@@ -203,5 +209,25 @@
             outline: none; /* Supprime l'effet d'encadrement bleu */
             box-shadow: 0 0 8px rgba(40, 167, 69, 0.5); /* Effet lumineux au focus */
         }
+
+        /* Style pour l'image en bas à droite */
+        .styled-image {
+            position: fixed;
+            bottom: 20px; /* Ajustez la distance depuis le bas */
+            right: 20px;  /* Ajustez la distance depuis la droite */
+            z-index: 1000; /* Assurez-vous que l'image est au-dessus des autres éléments */
+            width: 450px;  /* Nouvelle taille de l'image */
+            height: auto;  /* Maintient le ratio de l'image */
+        }
+        .styled-image-top-left {
+            position: fixed;
+            top: 20px;  /* Distance depuis le haut */
+            left: 20px;  /* Distance depuis la gauche */
+            z-index: 1000; /* Assurez-vous que l'image est au-dessus des autres éléments */
+            width: 400px;  /* Ajustez la taille de l'image */
+            height: auto;  /* Maintient le ratio de l'image */
+        }
+
+
     </style>
 {% endblock %}

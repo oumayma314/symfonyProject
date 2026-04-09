@@ -5,15 +5,15 @@
 {% block body %}
     <h1>Categorie index</h1>
 
-    <table class="table" border="2">
+    <table class="table" border="1">
         <thead>
-            <tr>
-                <th>Id</th>
-                <th>Designation</th>
-                <th>Description</th>
-                <th>Livres</th>
-                <th>actions</th>
-            </tr>
+        <tr>
+            <th>Id</th>
+            <th>Designation</th>
+            <th>Description</th>
+            <th>liste des livres</th>
+            <th>actions</th>
+        </tr>
         </thead>
         <tbody>
         {% for categorie in categories %}
@@ -21,7 +21,11 @@
                 <td>{{ categorie.id }}</td>
                 <td>{{ categorie.designation }}</td>
                 <td>{{ categorie.description }}</td>
-
+                <td>
+                    {% for livre in categorie.livres %}
+                        {{ livre.titre }}{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                </td>
                 <td>
                     <a href="{{ path('app_categorie_show', {'id': categorie.id}) }}">show</a>
                     <a href="{{ path('app_categorie_edit', {'id': categorie.id}) }}">edit</a>

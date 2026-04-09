@@ -210,13 +210,76 @@ form{
     }
     }
 }
+header {
+    background-image: url('/uploads/images/5.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 0;
+    text-align: center;
+    position: relative;
+}
+
+header .container {
+    position: relative;
+    z-index: 1;
+}
+
+header h1, header p {
+    position: relative;
+    z-index: 1;
+}
+
+.card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 5px 8px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
 
 .card img {
-    height: 200px;
+    height: 150px;
+    width: auto;
     object-fit: cover;
 }
+
 
 .navbar .nav-link.active {
     font-weight: bold;
     text-decoration: underline;
 }
+
+.btn-outline-info {
+    background-color: black;
+    color: white;
+    border-color: black;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-outline-info:hover {
+    background-color: white; /
+    color: black;
+
+}
+
+
+.badge {
+    background-color: black;
+    color: white;
+}
+
+
+h2.text-info {
+    color: black !important;
+}
+

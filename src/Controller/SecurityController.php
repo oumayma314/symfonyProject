@@ -13,10 +13,14 @@ class SecurityController extends AbstractController
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
         if ($this->getUser()) {
+            // Déboguer les rôles de l'utilisateur
+            dump($this->getUser()->getRoles());
+
             if ($this->isGranted('ROLE_ADMIN')) {
                 return $this->redirectToRoute('admin');
+            } elseif ($this->isGranted('ROLE_USER')) {
+                return $this->redirectToRoute('app_acceuil');
             }
-            return $this->redirectToRoute('app_acceuil');
         }
 
         $error = $authenticationUtils->getLastAuthenticationError();
@@ -27,6 +31,7 @@ class SecurityController extends AbstractController
             'error' => $error,
         ]);
     }
+
 
     #[Route(path: '/logout', name: 'app_logout')]
     public function logout(): void

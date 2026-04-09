@@ -3,17 +3,20 @@
 {% block title %}À propos - Bibliothèque{% endblock %}
 
 {% block body %}
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+    <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
         <div class="container-fluid">
             <a class="navbar-brand" href="{{ path('app_acceuil') }}">📚 Bibliothèque</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link active" href="{{ path('app_acceuil') }}">Accueil</a>
+                        <a class="nav-link active" href="{{ path('app_acceuil') }}">Accueil
+                            <span class="visually-hidden">(current)</span>
+                        </a>
                     </li>
+
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Catégories
@@ -35,6 +38,8 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{{ path('about') }}">À propos</a>
                     </li>
+                </ul>
+                <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
                         <a class="nav-link text-info" href="{{ path('app_logout') }}">Déconnexion</a>
                     </li>
@@ -42,6 +47,7 @@
             </div>
         </div>
     </nav>
+
 
     <div class="container py-5">
         <h2 class="text-center mb-5 text-dark">À propos de notre Bibliothèque</h2>

@@ -53,13 +53,13 @@ class LivreCrudController extends AbstractCrudController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $pdfFile = $form->get('pdf')->getData();  // Get the PDF file from the form
+            $pdfFile = $form->get('pdf')->getData();
 
             if ($pdfFile) {
-                // Call uploadPdf to move the file
+
                 $pdfPath = $this->uploadPdf($pdfFile);
 
-                // Store the file path in the Livre entity
+
                 $livre->setPdf($pdfPath);
             }
 
@@ -67,7 +67,7 @@ class LivreCrudController extends AbstractCrudController
             $this->entityManager->persist($livre);
             $this->entityManager->flush();
 
-            return $this->redirectToRoute('admin_livre_index'); // Redirect to the index page
+            return $this->redirectToRoute('admin_livre_index');
         }
 
         return $this->render('admin/livre/create.html.twig', [
@@ -79,25 +79,25 @@ class LivreCrudController extends AbstractCrudController
     public function configureFields(string $pageName): iterable
     {
         return [
-            IdField::new('id')->hideOnForm(), // Cache le champ ID dans le formulaire
-            TextField::new('titre', 'Titre'), // Champ pour le titre
-            IntegerField::new('nbPages', 'Nombre de pages'), // Champ pour le nombre de pages
-            DateField::new('dateEdition', 'Date d\'édition'), // Champ pour la date d'édition
-            IntegerField::new('nbExemplaire', 'Nombre d\'exemplaires'), // Champ pour le nombre d'exemplaires
-            MoneyField::new('prix', 'Prix')->setCurrency('EUR'), // Champ pour le prix avec devise EUR
+            IdField::new('id')->hideOnForm(),
+            TextField::new('titre', 'Titre'),
+            IntegerField::new('nbPages', 'Nombre de pages'),
+            DateField::new('dateEdition', 'Date d\'édition'),
+            IntegerField::new('nbExemplaire', 'Nombre d\'exemplaires'),
+            MoneyField::new('prix', 'Prix')->setCurrency('TND'),
             AssociationField::new('categorie', 'Catégorie')
-                ->setFormTypeOption('choice_label', 'designation'), // Association pour la catégorie
+                ->setFormTypeOption('choice_label', 'designation'),
             AssociationField::new('auteur', 'Auteurs')->setFormTypeOption('by_reference', false), // Association multiple pour les auteurs
-            AssociationField::new('editeur', 'Éditeur'), // Association pour l'éditeur
+            AssociationField::new('editeur', 'Éditeur'),
             ImageField::new('image', 'Image')
-                ->setBasePath('uploads/images') // Path for displaying images
-                ->setUploadDir('public/uploads/images') // Directory for uploaded images
-                ->setUploadedFileNamePattern('[slug]-[timestamp].[extension]') // File naming pattern
-                ->setRequired(false), // Optional image field
+                ->setBasePath('uploads/images')
+                ->setUploadDir('public/uploads/images')
+                ->setUploadedFileNamePattern('[slug]-[timestamp].[extension]')
+                ->setRequired(false),
 
             TextField::new('pdf', 'Chemin du fichier PDF')
-                ->setHelp('Entrez le chemin ou l\'URL du fichier PDF') // Ajoute une aide pour l\'utilisateur
-                ->setRequired(false), // Champ optionnel
+                ->setHelp('Entrez le chemin ou l\'URL du fichier PDF')
+                ->setRequired(false),
         ];
     }
 }

@@ -14,6 +14,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class RegistrationController extends AbstractController
 {
+
     #[Route('/register', name: 'app_register')]
     public function register(Request $request, UserPasswordHasherInterface $userPasswordHasher, EntityManagerInterface $entityManager): Response
     {
@@ -25,25 +26,27 @@ class RegistrationController extends AbstractController
             /** @var string $plainPassword */
             $plainPassword = $form->get('plainPassword')->getData();
 
-            // encode the plain password
+            // Encode le mot de passe et persiste l'utilisateur
             $user->setPassword($userPasswordHasher->hashPassword($user, $plainPassword));
 
-            // Récupérer les rôles sélectionnés depuis le formulaire
+            // Récupérer les rôles depuis le formulaire
             $roles = $form->get('roles')->getData();
-            // Si aucun rôle n'est sélectionné, on attribue ROLE_USER par défaut
-            if (empty($roles)) {
-                $roles = ['ROLE_USER'];
-            }
             $user->setRoles($roles);
 
             $entityManager->persist($user);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_acceuil');
+            // Redirection selon le rôle
+            if (in_array('ROLE_ADMIN', $roles)) {
+                return $this->redirectToRoute('admin'); // Page pour l'admin
+            }
+
+            return $this->redirectToRoute('app_acceuil'); // Page pour l'utilisateur
         }
 
         return $this->render('registration/register.html.twig', [
             'registrationForm' => $form,
         ]);
     }
+
 }

@@ -49,9 +49,9 @@ class RegistrationFormType extends AbstractType
                     'User' => 'ROLE_USER',
                     'Admin' => 'ROLE_ADMIN',
                 ],
-                'expanded' => true,
-                'multiple' => true,
-                'label' => 'Roles'
+                'multiple' => true, // Autorise plusieurs choix
+                'expanded' => false, // Utilise des cases à cocher
+                'label' => 'Roles',
             ]);
     }
 

@@ -29,11 +29,14 @@ class UtilisateurCrudController extends AbstractCrudController
     {
         return [
             IdField::new('id')->hideOnForm(),
-            TextField::new('email'),
-            TextField::new('password'), // Visible uniquement lors de la création
-            ArrayField::new('roles'),
+            TextField::new('email')->setLabel('Email'),
+            TextField::new('password')->onlyOnForms()->setLabel('Mot de passe'), // Champ mot de passe visible uniquement dans le formulaire
+            ArrayField::new('roles')
+                ->setLabel('Roles')
+                ->setSortable(false),
         ];
     }
+
 
     // Fonction pour persister l'entité avec le mot de passe haché
     public function persistEntity(EntityManagerInterface $entityManager, $entityInstance): void
